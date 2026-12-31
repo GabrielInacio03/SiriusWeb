@@ -35,6 +35,7 @@ app.MapPut("/flow",async(Flow flow,Registry db)=>{
     return Results.Ok();
 });
 app.MapPost("/draft",async(Prompt p)=>p.Purpose is {Length:>0 and <=500} && await ai.Draft(p.Purpose) is {} f ? Results.Ok(f): Results.StatusCode(503));
+app.MapAccess(tenant);
 app.Run();
 record Prompt(string Purpose);
 record Person(string Name,string Phone);

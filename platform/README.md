@@ -22,7 +22,7 @@ npm ci
 npm run dev
 ```
 
-Abra http://localhost:5173 e informe ADMIN_TOKEN do .env. Atualize a caixa de entrada para ver a conversa simulada. Responder assume o atendimento. O texto recebido “atendente” desativa o bot e “bot” o reativa. Em Fluxo do bot, edite gatilhos exatos e publique. O editor substitui o rascunho ao gerar com IA ou atualizar. Publicar substitui as regras vigentes. O painel consulta até 100 mensagens recentes da instalação e 100 clientes. Não há atualização em tempo real.
+Abra http://localhost:5173 e informe ADMIN_TOKEN do .env. Crie um Agente em Usuários e entre com seu token. Atualize a caixa de entrada para ver a conversa simulada. Responder assume o atendimento. O texto recebido “atendente” desativa o bot e “bot” o reativa. O painel consulta até 100 mensagens recentes.
 
 Para parar, use docker compose down em platform. Os volumes persistem. Não troque as credenciais do .env sem atualizar os bancos e o broker.
 

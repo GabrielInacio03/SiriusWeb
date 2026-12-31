@@ -1,10 +1,10 @@
 # SiriusWeb
 
-O SiriusWeb é uma plataforma de atendimento pelo WhatsApp em desenvolvimento. No painel, a equipe pode consultar conversas, assumir um atendimento, cadastrar contatos e publicar regras de resposta automática. A integração opcional com IA permite gerar rascunhos de regras e responder a mensagens sem uma regra correspondente.
+O SiriusWeb é uma plataforma de atendimento pelo WhatsApp em desenvolvimento. No painel, agentes atendem conversas e supervisores acompanham indicadores. A integração opcional com IA permite gerar rascunhos de regras e responder a mensagens sem uma regra correspondente.
 
 A versão atual atende **uma empresa e um número por instalação**. O modo local simula o envio de mensagens e funciona sem conta na Gupshup, chave de IA ou número real.
 
-> **Use apenas dados fictícios.** A autenticação local usa um token administrativo compartilhado. Mantenha o ambiente restrito ao seu computador e nunca publique o arquivo `platform/.env`.
+> **Use apenas dados fictícios.** O token inicial identifica o ADM. Cada usuário cadastrado recebe um token individual. Mantenha o ambiente restrito ao seu computador e nunca publique o arquivo `platform/.env`.
 
 ## Como rodar no computador
 
@@ -58,8 +58,18 @@ npm.cmd run dev
 
 1. Abra [localhost:5173](http://localhost:5173) ou o endereço exibido pelo Vite.
 2. Abra `platform/.env` no seu editor e copie apenas o valor depois de `ADMIN_TOKEN=`.
-3. Cole o valor no campo **Token administrativo** e clique em **Entrar**.
-4. Em **Conversas**, clique em **Atualizar** para ver a conversa simulada. A atualização é manual.
+3. Cole o valor em **Token de acesso** e clique em **Entrar**.
+4. Em **Usuários**, escolha o perfil Agente e crie uma conta. Copie o token exibido uma única vez e entregue-o em privado.
+5. Saia e entre com o token do agente. Em **Conversas**, clique em **Atualizar** para ver a simulação.
+
+| Perfil | Acesso |
+| --- | --- |
+| ADM | Dashboard, relatórios, empresa e número Enterprise, usuários |
+| Supervisor | Dashboard e relatórios |
+| Agente | Conversas e respostas |
+| Visitante | Dashboard |
+
+O cadastro da empresa e do número é local e não muda o provedor. Revogar remove a conta e invalida o token para novas requisições. O ADM inicial é configurado pelo arquivo de ambiente. Clientes e fluxos estão fora das permissões atuais.
 
 Ao responder pelo painel, você assume a conversa e o bot deixa de responder a esse contato. O contato pode enviar `bot` para reativar a automação ou `atendente` para solicitar atendimento humano.
 
