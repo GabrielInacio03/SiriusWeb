@@ -5,5 +5,5 @@
     <ImplicitUsings>enable</ImplicitUsings>
     
   </PropertyGroup>
-  <ItemGroup></ItemGroup>
+  <ItemGroup><ProjectReference Include="../Application/Application.csproj" /></ItemGroup>
 </Project>

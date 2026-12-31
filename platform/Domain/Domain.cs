@@ -11,5 +11,4 @@ public record Flow(Rule[] Rules)
     public string? Match(string text) => Rules.FirstOrDefault(r =>
         r.Trigger.Trim().Equals(text.Trim(), StringComparison.OrdinalIgnoreCase))?.Reply;
 }
-public record Job(string Tenant,string Id,string Phone,string Text,bool Outgoing=false);
 public record Contact(int Id,string Tenant,string Name,string Phone);
