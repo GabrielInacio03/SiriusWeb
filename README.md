@@ -10,6 +10,14 @@ A versão atual atende **uma empresa e um número por instalação**. O modo loc
 
 Os comandos abaixo usam PowerShell. Instale Git, Node.js 24 com npm e Docker com Compose v2. No Windows, abra o Docker Desktop em modo de contêineres Linux. O Docker compila o backend, então o SDK .NET 10 local é opcional.
 
+Antes de começar, execute `node -v` e `npm.cmd -v`. Se o PowerShell não encontrar o Node após a instalação, feche e reabra o terminal e o editor. Se instalou no caminho padrão, também pode atualizar apenas o terminal atual com este comando.
+
+```powershell
+$env:Path = "C:\Program Files\nodejs;$env:Path"
+```
+
+No PowerShell, use `npm.cmd` para evitar o bloqueio de `npm.ps1` pela política de execução.
+
 ### 1. Baixe o projeto
 
 ```powershell
@@ -44,8 +52,8 @@ O teste envia duas vezes o mesmo evento fictício com o texto **oi**. Se tudo es
 
 ```powershell
 cd ../admin
-npm ci
-npm run dev
+npm.cmd ci
+npm.cmd run dev
 ```
 
 1. Abra [localhost:5173](http://localhost:5173) ou o endereço exibido pelo Vite.
@@ -64,7 +72,7 @@ Para voltar a rodar, abra dois terminais na raiz do projeto.
 | Terminal | Pasta | Comando |
 | --- | --- | --- |
 | Backend | `cd platform` | `docker compose up -d` |
-| Painel | `cd admin` | `npm run dev` |
+| Painel | `cd admin` | `npm.cmd run dev` |
 
 ## Solução de problemas
 
@@ -94,8 +102,8 @@ Com o SDK .NET 10 e o Node.js 24 instalados, execute na raiz do projeto. Os test
 dotnet build platform/Sirius.slnx -c Release
 dotnet run --project platform/Tests -c Release --no-build
 node platform/Bff/test.mjs
-npm ci --prefix admin
-npm run build --prefix admin
+npm.cmd ci --prefix admin
+npm.cmd run build --prefix admin
 ```
 
 Consulte a [arquitetura](platform/ARCHITECTURE.md), o [guia de integrações opcionais](platform/README.md) e as [instruções do painel](admin/README.md) para mais detalhes.
