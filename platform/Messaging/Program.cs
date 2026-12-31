@@ -12,6 +12,8 @@ var bus=await Bus.Open(connection);
 var store=new Store();
 var tenant=Config.Tenant;
 await store.History.Indexes.CreateOneAsync(new CreateIndexModel<Entry>(Builders<Entry>.IndexKeys.Ascending(x=>x.Tenant).Descending(x=>x.At)));
+await store.History.Indexes.CreateOneAsync(new CreateIndexModel<Entry>(
+    Builders<Entry>.IndexKeys.Ascending(x=>x.Tenant).Ascending(x=>x.Phone).Ascending(x=>x.Outgoing)));
 app.Use(async(ctx,next)=>{
     bool hook=ctx.Request.Path=="/hook";
     if(!Config.Matches(ctx.Request.Headers[hook?"X-Webhook-Token":"X-Service"],hook?"HOOK_KEY":"SERVICE_KEY")){

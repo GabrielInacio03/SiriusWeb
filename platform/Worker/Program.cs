@@ -1,3 +1,5 @@
+using System.Diagnostics;
+using System.Diagnostics.Metrics;
 using RabbitMQ.Client;
 using RabbitMQ.Client.Events;
 using MongoDB.Driver;
@@ -16,20 +18,32 @@ var management=new HttpClient{BaseAddress=new Uri(Config.Get("MANAGEMENT")),Time
 management.DefaultRequestHeaders.Add("X-Service",Config.Get("SERVICE_KEY"));
 var decide=new DecideReply(new Assistant(http));
 bool outgoing=Config.Get("ROLE")=="out";
+using var meter = new Meter("Sirius.Worker");
+var duration = meter.CreateHistogram<double>("sirius.job.duration", "s");
 foreach(var shard in Config.Get("SHARDS").Split(',').Select(int.Parse)){
     var ch=await connection.CreateChannelAsync();
     await ch.BasicQosAsync(0,8,false);
     var consumer=new AsyncEventingBasicConsumer(ch);
     consumer.ReceivedAsync+=async(_,delivery)=>{
+        var started = Stopwatch.GetTimestamp();
+        var outcome = "failed";
         try{
             var job=JsonSerializer.Deserialize<Job>(delivery.Body.Span)!;
             if(job.Tenant!=Config.Tenant||job.Outgoing!=outgoing)throw new JsonException();
             await Process(job);
             await ch.BasicAckAsync(delivery.DeliveryTag,false);
+            outcome = "acked";
         }catch(Exception ex){
             Console.Error.WriteLine($"Falha no processamento: {ex.GetType().Name}");
-            await Task.Delay(1500);
+
             await ch.BasicNackAsync(delivery.DeliveryTag,false,false);
+        } finally {
+            var tags = new TagList {
+                { "direction", outgoing ? "out" : "in" },
+                { "shard", shard },
+                { "outcome", outcome }
+            };
+            duration.Record(Stopwatch.GetElapsedTime(started).TotalSeconds, tags);
         }
     };
     await ch.BasicConsumeAsync(Bus.Queue(outgoing,shard),false,consumer);

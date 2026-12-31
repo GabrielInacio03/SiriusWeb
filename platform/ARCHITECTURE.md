@@ -27,7 +27,7 @@ flowchart LR
 
 Management controla contatos e regras publicadas com EF Core 10 e MySQL. Messaging adapta HTTP, consulta histórico e assume conversas. Worker executa dois papéis em processos distintos. MongoDB é propriedade do contexto de conversas. API e workers são partes desse contexto. O BFF Node restringe rotas e troca credenciais, sem lógica de domínio. O webhook evita depender do frontend e do BFF.
 
-A separação DDD e Clean é inicial. Core/Domain contém regras e entidades, Application orquestra a decisão por uma porta IAssistant. Infrastructure implementa a integração externa. Os namespaces ainda compartilham assembly. Persistência e orquestração de transporte estão nos hosts. Ao ampliar, separar assemblies por contexto e inverter dependências de repositórios, relógio e publicação. Usar testes de arquitetura. O futuro canal web deve entrar por outro adaptador e incluir canal e número na identidade da conversa.
+A separação DDD e Clean é inicial. Domain e Application possuem assemblies separados. Core inclui o adaptador de IA, configuracao e o contrato Job. Persistência e orquestração de transporte estão nos hosts. Ao ampliar, separar assemblies por contexto e inverter dependências de repositórios, relógio e publicação. Usar testes de arquitetura. O futuro canal web deve entrar por outro adaptador e incluir canal e número na identidade da conversa.
 
 ## Entrega e escala
 
@@ -43,3 +43,5 @@ A separação DDD e Clean é inicial. Core/Domain contém regras e entidades, Ap
 3. Atendimento precisa de presença, pausas, capacidade, distribuição atômica, encerramento, SLA e SignalR. Para imagem, áudio e vídeo, usar armazenamento privado, validação de tamanho e tipo, análise antimalware, expiração e URLs assinadas. Trafegar referências nas filas.
 4. Evoluir regras para grafo versionado com condições, estado, simulação, limites de ciclos e rollback. Para otimização com IA, avaliar conversas anonimizadas, medir resolução, abandono e transferência humana e comparar versões com aprovação e rollback. Incluir filtro de dados pessoais e avaliações de segurança antes de ativar IA em produção.
 5. Campanhas precisam de opt-in, opt-out, templates e filas com cota separada. Relatórios e dashboard devem ler projeções agregadas no MySQL alimentadas por eventos idempotentes, sem varrer o histórico operacional.
+
+O Meter Sirius.Worker publica sirius.job.duration em segundos por direction, shard e outcome. Use dotnet-counters monitor --process-id <PID> --counters Sirius.Worker em ambiente com acesso ao processo. O histograma inclui o ACK ou NACK.
