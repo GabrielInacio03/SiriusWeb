@@ -1,0 +1,6 @@
+.env
+.env.*
+*.pfx
+*.pem
+.vs/
+*.user

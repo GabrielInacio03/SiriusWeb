@@ -1,6 +1,6 @@
 # SiriusWeb • plataforma WhatsApp
 
-Base de desenvolvimento para uma empresa e um número por instalação. Use somente dados fictícios. O painel Vue está no repositório irmão admin.
+Base de desenvolvimento para uma empresa e um número por instalação. Use somente dados fictícios. O painel Vue está em ../admin.
 
 ## Rodar no computador
 

@@ -1,6 +1,6 @@
 # Decisão de arquitetura
 
-Mantenha dois repositórios. O painel administrativo tem publicação e permissões próprias. O monorepo platform concentra contratos, gateway, BFF, APIs, workers e infraestrutura. O atendimento começa como tela do painel. Extraia outro cliente e BFF quando permissões, tempo real ou ritmo de entrega justificarem.
+O monorepo SiriusWeb agrupa admin e platform com deploy independente. O atendimento começa como tela do painel. Extraia outro cliente e BFF quando permissões, tempo real ou ritmo de entrega justificarem.
 
 ```mermaid
 flowchart LR
